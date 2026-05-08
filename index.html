@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IncomeVerse Pro - 100 Income Sources</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   BASE
+========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#00040a;
+color:white;
+overflow-x:hidden;
+}
+
+/* =========================
+   UNIVERSE BACKGROUND
+========================= */
+
+.universe{
+position:fixed;
+inset:0;
+z-index:-10;
+background:radial-gradient(circle at top,#08152f,#00040a 60%);
+overflow:hidden;
+}
+
+/* STAR LAYERS */
+.stars,.stars2,.stars3{
+position:absolute;
+width:100%;
+height:100%;
+}
+
+.stars span{
+position:absolute;
+width:1px;
+height:1px;
+background:white;
+opacity:0.8;
+animation:move linear infinite;
+box-shadow:0 0 4px rgba(255,255,255,0.6);
+}
+
+.stars2 span{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+opacity:0.9;
+animation:move2 linear infinite;
+box-shadow:0 0 8px rgba(255,255,255,0.8);
+}
+
+.stars3 span{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+opacity:1;
+animation:twinkle 3s infinite alternate;
+box-shadow:0 0 12px #fff,0 0 25px #38bdf8;
+}
+
+@keyframes move{
+from{transform:translateY(0);}
+to{transform:translateY(-120vh);}
+}
+
+@keyframes move2{
+from{transform:translateY(0);}
+to{transform:translateY(-140vh);}
+}
+
+@keyframes twinkle{
+0%{opacity:0.3;transform:scale(1);}
+100%{opacity:1;transform:scale(1.5);}
+}
+
+/* NEBULA */
+.nebula{
+position:absolute;
+width:900px;
+height:900px;
+background:radial-gradient(circle,rgba(0,255,200,0.12),transparent 70%);
+filter:blur(100px);
+top:10%;
+left:20%;
+animation:float 20s ease-in-out infinite alternate;
+}
+
+@keyframes float{
+from{transform:translateX(-60px);}
+to{transform:translateX(100px);}
+}
+
+/* =========================
+   UI GLASS
+========================= */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:rgba(255,255,255,0.03);
+backdrop-filter:blur(20px);
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+font-size:26px;
+font-weight:700;
+color:#00ff99;
+}
+
+.hero{
+padding:80px 8%;
+text-align:center;
+}
+
+.hero h1{
+font-size:60px;
+}
+
+.gradient{
+background:linear-gradient(90deg,#00ff99,#00c3ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+opacity:0.7;
+margin-top:10px;
+}
+
+.section{
+padding:60px 8%;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.03);
+border:1px solid rgba(255,255,255,0.08);
+backdrop-filter:blur(18px);
+border-radius:18px;
+overflow:hidden;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+.card img{
+width:100%;
+height:160px;
+object-fit:cover;
+}
+
+.card-content{
+padding:14px;
+}
+
+.tag{
+color:#00ff99;
+font-size:12px;
+}
+
+.income{
+color:#00ff99;
+margin-top:8px;
+font-weight:600;
+font-size:13px;
+}
+
+.title{
+font-weight:600;
+margin:6px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="universe">
+
+<div class="nebula"></div>
+
+<div class="stars"></div>
+<div class="stars2"></div>
+<div class="stars3"></div>
+
+</div>
+
+<!-- NAV -->
+<nav>
+<div class="logo">IncomeVerse</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+<h1>100+ <span class="gradient">Income Sources</span></h1>
+<p>Real structured online & offline earning opportunities</p>
+</div>
+
+<!-- GRID -->
+<div class="section">
+<div class="grid" id="grid"></div>
+</div>
+
+<script>
+
+/* =========================
+   STAR GENERATOR (OPTIMIZED)
+========================= */
+
+function createStars(cls,count){
+
+const container=document.querySelector("."+cls);
+
+for(let i=0;i<count;i++){
+
+const s=document.createElement("span");
+
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+s.style.animationDuration=(5+Math.random()*20)+"s";
+
+container.appendChild(s);
+
+}
+
+}
+
+createStars("stars",500);
+createStars("stars2",300);
+createStars("stars3",120);
+
+/* =========================
+   100 INCOME SOURCES DATA
+========================= */
+
+const sources=[
+"Freelance Writing","Graphic Design","Web Development","App Development",
+"Video Editing","YouTube Automation","Affiliate Marketing","Dropshipping",
+"Print on Demand","SEO Services","Social Media Management","Virtual Assistant",
+"Online Tutoring","Stock Trading","Crypto Trading","Blogging",
+"Email Marketing","Content Writing","Logo Design","UI/UX Design",
+"Digital Marketing","CPA Marketing","Influencer Marketing","Gaming Streaming",
+"Podcasting","E-commerce Store","Amazon FBA","Flipping Domains",
+"App Reselling","Template Selling","NFT Creation","AI Content Writing",
+"Chatbot Building","Automation Tools","Online Courses","E-book Selling",
+"Photography Selling","Stock Images","Voice Over Work","Translation",
+"Data Entry","Remote Customer Support","Website Flipping","AdSense Blogs",
+"Lead Generation","Consulting","Dropshipping Automation","Print Design",
+"Game Testing","Bug Bounty","Software Testing","Coding Freelance",
+"WordPress Development","Shopify Store","TikTok Monetization","Reels Editing",
+"Instagram Growth","Facebook Ads","Google Ads Management","Email Flows",
+"CRM Setup","Funnel Building","Sales Copywriting","Script Writing",
+"Resume Writing","Career Coaching","Fitness Coaching","Life Coaching",
+"Online Surveys","Micro Tasks","App Testing","Website Testing",
+"Reselling Products","Local Services Marketing","Digital Agency","Freelance Sales",
+"AI Prompt Selling","Midjourney Art","AI Video Creation","Stock Trading Bots",
+"Crypto Staking","NFT Flipping","Game Coaching","Digital Product Sales",
+"Subscription Sites","Membership Sites","Affiliate Funnels","High Ticket Sales",
+"Cold Email Outreach","B2B Lead Selling","YouTube Shorts","Pinterest Traffic",
+"Reddit Marketing","Quora Traffic","Forum Marketing","Automation SaaS",
+"Browser Extensions","Chrome Plugins","Mobile Apps Monetization","API Selling"
+];
+
+/* =========================
+   IMAGES (SAFE ROTATION)
+========================= */
+
+const images=[
+"https://images.unsplash.com/photo-1521737604893-d14cc237f11d",
+"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee",
+"https://images.unsplash.com/photo-1516321318423-f06f85e504b3",
+"https://images.unsplash.com/photo-1556740749-887f6717d7e4",
+"https://images.unsplash.com/photo-1522202176988-66273c2fd55f",
+"https://images.unsplash.com/photo-1455390582262-044cdead277a",
+"https://images.unsplash.com/photo-1498050108023-c5249f4df085",
+"https://images.unsplash.com/photo-1556761175-b413da4baf72"
+];
+
+/* =========================
+   RENDER CARDS
+========================= */
+
+const grid=document.getElementById("grid");
+
+sources.forEach((name,i)=>{
+
+let img=images[i%images.length];
+
+grid.innerHTML+=`
+<div class="card">
+<img src="${img}">
+<div class="card-content">
+<div class="tag">Income Source #${i+1}</div>
+<div class="title">${name}</div>
+<div class="income">$100 - $10,000/month (typical)</div>
+</div>
+</div>
+`;
+
+});
+
+</script>
+
+</body>
+</html>
